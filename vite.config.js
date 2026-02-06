@@ -6,6 +6,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    allowedHosts: ["www.harshitbhuju.com.np"],
+    allowedHosts: ["www.harshitbhuju.com.np", "harshitbhuju.com.np"],
   },
 });
