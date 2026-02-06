@@ -11,7 +11,7 @@ const Button = ({
   ...props
 }) => {
   const baseStyles =
-    "relative px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden group";
+    "relative px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-base md:text-lg transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden group";
 
   const variants = {
     primary:

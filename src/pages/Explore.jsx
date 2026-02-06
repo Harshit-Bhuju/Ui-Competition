@@ -216,11 +216,11 @@ const Explore = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mt-20">
+                <div className="grid grid-cols-2 gap-4 mt-8 sm:mt-12">
                   <Button
                     onClick={simulateDoomscroll}
                     variant="outline"
-                    className="w-full border-red-200 bg-red-50 text-red-600 hover:bg-red-100 hover:border-red-300 hover:scale-[1.02] active:scale-95">
+                    className="w-full border-red-200 bg-red-50 text-red-600 hover:bg-red-100 hover:border-red-300 hover:scale-[1.02] active:scale-95 py-6">
                     <span className="flex flex-col items-center py-1">
                       <Zap className="w-6 h-6 mb-1" />
                       <span className="text-sm font-bold uppercase tracking-tight">
@@ -252,13 +252,14 @@ const Explore = () => {
           </div>
 
           {/* Right Panel: Visualization (7/12 grid) */}
-          <div className="lg:col-span-7 order-1 lg:order-2 flex justify-center h-full items-center">
-            <div className="relative w-full aspect-square max-w-[600px]">
+          <div className="lg:col-span-7 order-1 lg:order-2 flex justify-center h-full items-center py-8 lg:py-0">
+            <div className="relative w-full aspect-square max-w-[320px] sm:max-w-[450px] lg:max-w-[600px]">
               <div className="absolute inset-0 bg-gray-900 rounded-full shadow-2xl scale-95 border-[12px] border-white/20 backdrop-blur">
                 <div className="absolute inset-2 bg-black rounded-full overflow-hidden flex items-center justify-center">
                   <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30"></div>
                   <AnimatePresence mode="wait">
                     <AuraDisplay
+                      key={currentMood.id}
                       intensity={intensity}
                       color={currentMood.color}
                       state={currentMood.label}
@@ -288,23 +289,24 @@ const Explore = () => {
               </div>
 
               <motion.div
-                className="absolute right-0 top-1/4 glass p-4 rounded-2xl shadow-xl hidden md:block"
+                className="absolute -right-2 sm:right-0 top-1/4 glass p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl z-30 min-w-[120px]"
                 animate={{ y: [0, -10, 0] }}
                 transition={{
                   duration: 4,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}>
-                <div className="text-xs text-gray-500 font-bold uppercase mb-1">
+                <div className="text-[10px] text-gray-500 font-bold uppercase mb-1 flex items-center gap-1.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                   Cortex Load
                 </div>
-                <div className="text-2xl font-bold text-gray-800">
-                  {30 + intensity * 0.7}%
+                <div className="text-xl sm:text-2xl font-bold text-gray-800">
+                  {30 + Math.round(intensity * 0.7)}%
                 </div>
               </motion.div>
 
               <motion.div
-                className="absolute left-0 bottom-1/4 glass p-4 rounded-2xl shadow-xl hidden md:block"
+                className="absolute -left-2 sm:left-0 bottom-1/4 glass p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl z-30 min-w-[120px]"
                 animate={{ y: [0, 10, 0] }}
                 transition={{
                   duration: 5,
@@ -312,12 +314,19 @@ const Explore = () => {
                   ease: "easeInOut",
                   delay: 1,
                 }}>
-                <div className="text-xs text-gray-500 font-bold uppercase mb-1">
+                <div className="text-[10px] text-gray-500 font-bold uppercase mb-1 flex items-center gap-1.5">
+                  <div
+                    className={`w-1.5 h-1.5 rounded-full ${intensity > 50 ? "bg-red-500" : "bg-green-500"}`}
+                  />
                   Stress Level
                 </div>
                 <div
-                  className={`text-2xl font-bold ${intensity > 50 ? "text-red-500" : "text-green-500"}`}>
-                  {intensity > 50 ? "Critical" : "Balanced"}
+                  className={`text-xl sm:text-2xl font-bold ${intensity > 50 ? "text-red-500" : "text-green-500"}`}>
+                  {intensity > 70
+                    ? "Critical"
+                    : intensity > 40
+                      ? "Elevated"
+                      : "Balanced"}
                 </div>
               </motion.div>
             </div>

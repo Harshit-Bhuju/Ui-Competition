@@ -26,12 +26,12 @@ const ExplorerMap = ({ onCollect, stressLevel }) => {
 
   useEffect(() => {
     // Initial items
-    for (let i = 0; i < 6; i++) spawnItem();
+    for (let i = 0; i < 12; i++) spawnItem();
 
-    // Spawn new items periodically
+    // Spawn new items periodically (Faster)
     const interval = setInterval(() => {
       setItems((prev) => {
-        if (prev.length < 10) {
+        if (prev.length < 20) {
           const newItem = {
             id: Date.now() + Math.random(),
             x: 10 + Math.random() * 80,
@@ -43,7 +43,7 @@ const ExplorerMap = ({ onCollect, stressLevel }) => {
         }
         return prev;
       });
-    }, 3000);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, []);
@@ -54,7 +54,7 @@ const ExplorerMap = ({ onCollect, stressLevel }) => {
   };
 
   return (
-    <div className="relative w-full aspect-square md:aspect-[21/9] bg-white/5 rounded-[3rem] border border-white/10 overflow-hidden shadow-2xl group cursor-crosshair">
+    <div className="relative w-full aspect-square md:aspect-[21/9] min-h-[300px] sm:min-h-[400px] bg-slate-900 rounded-[1.5rem] sm:rounded-[3rem] border border-white/10 overflow-hidden shadow-2xl group cursor-crosshair">
       {/* Map Grid/Texture */}
       <div
         className="absolute inset-0 opacity-10"

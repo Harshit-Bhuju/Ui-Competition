@@ -11,8 +11,11 @@ import Landing from "./pages/Landing";
 import Explore from "./pages/Explore";
 import Insights from "./pages/Insights";
 import MindBloomStudio from "./pages/MindBloomStudio";
+import Destinations from "./pages/Destinations";
 import NotFound from "./pages/NotFound";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
+
+import TherapyHub from "./pages/TherapyHub";
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -23,6 +26,8 @@ const AnimatedRoutes = () => {
         <Route path="/explore" element={<Explore />} />
         <Route path="/insights" element={<Insights />} />
         <Route path="/studio" element={<MindBloomStudio />} />
+        <Route path="/quests" element={<Destinations />} />
+        <Route path="/therapy" element={<TherapyHub />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>

@@ -20,6 +20,7 @@ import { Link } from "react-router-dom";
 import PageTransition from "../components/layout/PageTransition";
 import Button from "../components/ui/Button";
 import ScrollReveal from "../components/animations/ScrollReveal";
+import meditation from "../assets/meditation.png";
 
 const Landing = () => {
   const heroTextRef = useRef(null);
@@ -70,8 +71,8 @@ const Landing = () => {
         </div>
 
         {/* Hero Section - Split Layout */}
-        <section className="min-h-[95vh] flex items-center px-6 md:px-12 max-w-7xl mx-auto pt-28 pb-20">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center w-full">
+        <section className="min-h-[90vh] md:min-h-[95vh] flex items-center px-4 sm:px-6 md:px-12 max-w-7xl mx-auto pt-24 pb-16 md:pt-28 md:pb-20">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center w-full">
             {/* Left: Text */}
             <div className="max-w-2xl relative z-10 order-2 lg:order-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-gray-200 text-sm font-medium text-gray-600 mb-8 backdrop-blur-sm shadow-sm">
@@ -81,8 +82,8 @@ const Landing = () => {
 
               <h1
                 ref={heroTextRef}
-                className="text-6xl md:text-8xl font-extrabold tracking-tighter leading-[1] mb-8 text-gray-900">
-                Turn chaos <br />
+                className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter leading-[1] mb-8 text-gray-900">
+                Turn chaos <br className="hidden sm:block" />
                 into <span className="text-gradient-primary">calm.</span>
               </h1>
 
@@ -128,15 +129,15 @@ const Landing = () => {
             {/* Right: Simulation Preview Visual */}
             <div
               ref={heroImageRef}
-              className="relative z-10 order-1 lg:order-2 flex items-center justify-center">
+              className="relative z-10 order-1 lg:order-2 flex items-center justify-center w-full px-4 sm:px-0">
               {/* This is a CSS composed "Mockup" of the app interface instead of a stock photo */}
-              <div className="relative w-full max-w-md aspect-[4/5] bg-gray-900 rounded-[3rem] p-6 shadow-2xl border-8 border-gray-900 overflow-hidden ring-1 ring-white/10">
+              <div className="relative w-full max-w-md aspect-[4/5] bg-gray-900 rounded-[2rem] sm:rounded-[3rem] p-4 sm:p-6 shadow-2xl border-4 sm:border-8 border-gray-900 overflow-hidden ring-1 ring-white/10">
                 {/* Fake Status Bar */}
-                <div className="flex justify-between items-center text-white/50 text-xs mb-6 px-2">
+                <div className="flex justify-between items-center text-white/50 text-[10px] sm:text-xs mb-4 sm:mb-6 px-2">
                   <span>9:41</span>
-                  <div className="flex gap-1.5">
-                    <div className="w-4 h-4 rounded-full bg-white/20"></div>
-                    <div className="w-4 h-4 rounded-full bg-white/20"></div>
+                  <div className="flex gap-1 sm:gap-1.5">
+                    <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white/20"></div>
+                    <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white/20"></div>
                   </div>
                 </div>
 
@@ -149,11 +150,11 @@ const Landing = () => {
                     style={{ animationDuration: "3s" }}></div>
 
                   {/* Top Card */}
-                  <div className="glass bg-white/10 p-4 rounded-2xl backdrop-blur-md border-white/10">
-                    <div className="text-white/60 text-xs uppercase font-bold tracking-wider mb-1">
+                  <div className="glass bg-white/10 p-3 sm:p-4 rounded-xl sm:rounded-2xl backdrop-blur-md border-white/10">
+                    <div className="text-white/60 text-[10px] uppercase font-bold tracking-wider mb-1">
                       Current State
                     </div>
-                    <div className="text-white text-2xl font-bold flex items-center gap-2">
+                    <div className="text-white text-xl sm:text-2xl font-bold flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-green-400"></span>{" "}
                       Balanced
                     </div>
@@ -193,13 +194,13 @@ const Landing = () => {
         </section>
 
         {/* Features / Problem Section */}
-        <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-20">
+        <section className="py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
             <ScrollReveal>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 tracking-tight">
                 The <span className="text-primary">Invisible</span> Epidemic
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-lg md:text-xl text-gray-600">
                 Modern digital life creates invisible stressors. We make them
                 visible so you can fight back.
               </p>
@@ -257,10 +258,10 @@ const Landing = () => {
               <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary rounded-full blur-[150px] opacity-20"></div>
               <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500 rounded-full blur-[150px] opacity-20"></div>
 
-              <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
-                <div className="space-y-12">
+              <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div className="space-y-8 md:space-y-12">
                   <div>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 font-display">
                       Science-backed <br />
                       <span className="text-primary-300">Biofeedback.</span>
                     </h2>
@@ -315,9 +316,9 @@ const Landing = () => {
                 </div>
 
                 {/* Feature Image */}
-                <div className="relative h-[500px] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                <div className="relative h-[300px] sm:h-[400px] lg:h-[500px] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
                   <img
-                    src="https://images.unsplash.com/photo-1544367563-12123d8965cd?q=80&w=1000&auto=format&fit=crop"
+                    src={meditation}
                     alt="Meditating"
                     className="absolute inset-0 w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity duration-700"
                   />
@@ -338,8 +339,8 @@ const Landing = () => {
         </section>
 
         {/* Statistics / Social Proof */}
-        <section className="py-20 px-6 max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8">
+        <section className="py-12 md:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             {[
               { val: "15k+", label: "Active Users", icon: Users },
               { val: "4.5hr", label: "Time Saved/Week", icon: Zap },
@@ -349,12 +350,12 @@ const Landing = () => {
               <ScrollReveal
                 key={i}
                 delay={i * 0.1}
-                className="text-center p-10 bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all">
-                <stat.icon className="w-10 h-10 mx-auto mb-6 text-primary" />
-                <div className="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-2 font-display">
+                className="text-center p-4 sm:p-6 md:p-10 bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all">
+                <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 mx-auto mb-3 md:mb-6 text-primary" />
+                <div className="text-xl sm:text-3xl lg:text-5xl font-extrabold text-gray-900 mb-1 md:mb-2 font-display">
                   {stat.val}
                 </div>
-                <div className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                <div className="text-[8px] sm:text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-500">
                   {stat.label}
                 </div>
               </ScrollReveal>
@@ -372,15 +373,15 @@ const Landing = () => {
 
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             {/* Main CTA */}
-            <div className="flex flex-col lg:flex-row items-center justify-between pb-24 border-b border-white/10 gap-12 text-center lg:text-left">
+            <div className="flex flex-col lg:flex-row items-center justify-between pb-16 md:pb-24 border-b border-white/10 gap-10 lg:gap-12 text-center lg:text-left">
               <div className="max-w-2xl">
-                <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
-                  Ready to find <br />
+                <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6">
+                  Ready to find <br className="hidden sm:block" />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-primary">
                     your center?
                   </span>
                 </h2>
-                <p className="text-gray-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0">
+                <p className="text-gray-400 text-base md:text-xl max-w-xl mx-auto lg:mx-0">
                   Join the movement of students reclaiming their attention span.
                   No ads. No tracking. Just peace.
                 </p>
@@ -388,7 +389,7 @@ const Landing = () => {
               <div className="flex flex-col gap-4 w-full sm:w-auto">
                 <Button
                   to="/explore"
-                  className="bg-white text-gray-900 hover:scale-105 hover:bg-gray-100 px-10 py-5 text-xl">
+                  className="bg-white text-gray-900 hover:scale-105 hover:bg-gray-100 px-8 md:px-10 py-4 md:py-5 text-lg md:text-xl">
                   Launch Studio
                 </Button>
                 <p className="text-center text-sm text-gray-500">
@@ -398,15 +399,15 @@ const Landing = () => {
             </div>
 
             {/* Footer Links */}
-            <div className="grid md:grid-cols-4 gap-12 pt-16 mb-16">
-              <div className="col-span-1 md:col-span-1">
-                <div className="flex items-center gap-2 font-bold text-xl mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 pt-16 mb-16">
+              <div className="col-span-2 md:col-span-1">
+                <div className="flex items-center gap-2 font-bold text-xl mb-6 justify-center md:justify-start">
                   <div className="w-8 h-8 bg-gradient-to-br from-primary to-blue-500 rounded-lg flex items-center justify-center text-white">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   MindBloom
                 </div>
-                <p className="text-gray-500 text-sm leading-relaxed">
+                <p className="text-gray-500 text-sm leading-relaxed text-center md:text-left">
                   A student-led initiative to combat digital burnout through
                   biofeedback visualization.
                 </p>

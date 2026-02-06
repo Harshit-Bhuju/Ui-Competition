@@ -12,12 +12,14 @@ const Navigation = () => {
     { href: "/explore", label: "Explore" },
     { href: "/insights", label: "Insights" },
     { href: "/studio", label: "Studio" },
+    { href: "/quests", label: "Quests" },
+    { href: "/therapy", label: "Therapy" },
   ];
 
   return (
     <>
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] md:w-auto z-50">
-        <div className="glass rounded-full px-6 py-3 flex items-center justify-between gap-12 shadow-sm/5 hover:shadow-lg transition-all duration-300">
+      <nav className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 w-[95%] sm:w-[90%] md:w-auto z-50">
+        <div className="glass rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 md:gap-6 lg:gap-12 shadow-sm/5 hover:shadow-lg transition-all duration-300">
           <Link to="/" className="flex items-center gap-2 group">
             <div className="bg-primary/10 p-1.5 rounded-full group-hover:rotate-180 transition-transform duration-700">
               <Flower className="w-5 h-5 text-primary" />
